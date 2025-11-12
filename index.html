@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio Stocks Dashboard</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Simple CSS reset + our styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>My Stocks Portfolio</h1>
+      <p class="muted">Interactive chart, stock list, and details.</p>
+    </header>
+
+    <main class="container">
+      <!-- Left: Chart + Controls + Details -->
+      <section class="left">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">
+              <h2 id="chart-stock-name">—</h2>
+              <div class="meta" id="chart-meta">Select a stock from the list</div>
+            </div>
+
+            <div class="controls">
+              <button class="range-btn" data-range="1m">1month</button>
+              <button class="range-btn" data-range="3m">3month</button>
+              <button class="range-btn" data-range="1y">1year</button>
+              <button class="range-btn" data-range="5y">5year</button>
+            </div>
+          </div>
+
+          <div class="chart-area">
+            <canvas id="stockChart" height="200"></canvas>
+            <div id="chart-stats" class="chart-stats">
+              <div>Peak: <span id="peak-value">—</span></div>
+              <div>Low: <span id="low-value">—</span></div>
+            </div>
+          </div>
+
+          <div id="loading" class="loading hidden">Loading data — this can take a while (API demo may be slow)...</div>
+          <div id="fetch-error" class="error hidden"></div>
+        </div>
+
+        <div class="details-card">
+          <h3>Details</h3>
+          <div class="details-grid">
+            <div><strong>Name:</strong> <span id="detail-name">—</span></div>
+            <div><strong>Book Value:</strong> <span id="detail-book">—</span></div>
+            <div><strong>Profit:</strong> <span id="detail-profit">—</span></div>
+            <div class="summary"><strong>Summary:</strong><p id="detail-summary">—</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Stock List -->
+      <aside class="right">
+        <div class="list-card">
+          <h3>Stocks</h3>
+          <div id="stock-list" class="stock-list"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <small class="muted">Demo / student project • APIs may be slow — fallback mock data used if live fetch fails.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
